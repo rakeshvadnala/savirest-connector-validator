@@ -1,0 +1,113 @@
+{
+  "accountParams": {
+    "connection": "acctAuth",
+    "processingType": "SequentialAndIterative",
+    "statusAndThresholdConfig": {
+      "statusColumn": "customproperty30",
+      "activeStatus": [
+        "true"
+      ],
+      "accountThresholdValue": 50,
+      "inactivateAccountsNotInFile": true,
+      "correlateInactiveAccounts": false,
+      "deleteLinks": false
+    },
+    "call": {
+      "call1": {
+        "callOrder": 0,
+        "stageNumber": 0,
+        "http": {
+          "url": "https://<API_HOST>/v1/users",
+          "httpMethod": "GET",
+          "httpHeaders": {
+            "Authorization": "${access_token}",
+            "Accept": "application/json"
+          },
+          "httpContentType": "application/json"
+        },
+        "listField": "users",
+        "keyField": "accountID",
+        "colsToPropsMap": {
+          "accountID": "id~#~char",
+          "name": "userName~#~char",
+          "displayName": "displayName~#~char",
+          "customproperty1": "email~#~char",
+          "customproperty30": "active~#~char"
+        },
+        "pagination": {
+          "page": {
+            "pageSizeParam": "limit",
+            "pageSize": 100,
+            "pageRecordCount": "completeResponseMap.count",
+            "pageNumberParam": "page",
+            "totalCountPath": "completeResponseMap.total",
+            "firstPageNumber": 1
+          }
+        }
+      }
+    }
+  },
+  "entitlementParams": {
+    "connection": "acctAuth",
+    "processingType": "SequentialAndIterative",
+    "entTypes": {
+      "Group": {
+        "entTypeOrder": 0,
+        "call": {
+          "call1": {
+            "callOrder": 0,
+            "stageNumber": 0,
+            "http": {
+              "url": "https://<API_HOST>/v1/groups",
+              "httpMethod": "GET",
+              "httpHeaders": {
+                "Authorization": "${access_token}",
+                "Accept": "application/json"
+              },
+              "httpContentType": "application/json"
+            },
+            "listField": "groups",
+            "keyField": "entitlementID",
+            "colsToPropsMap": {
+              "entitlementID": "id~#~char",
+              "entitlement_value": "name~#~char",
+              "description": "description~#~char"
+            },
+            "pagination": {
+              "nextUrl": {
+                "nextUrlPath": "${response?.completeResponseMap?.next==null?null:response.completeResponseMap.next}"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "acctEntParams": {
+    "connection": "acctAuth",
+    "entTypes": {
+      "Group": {
+        "call": {
+          "call1": {
+            "callOrder": 0,
+            "stageNumber": 0,
+            "processingType": "httpEntToAcct",
+            "http": {
+              "url": "https://<API_HOST>/v1/groups/${id}/members",
+              "httpMethod": "GET",
+              "httpHeaders": {
+                "Authorization": "${access_token}",
+                "Accept": "application/json"
+              },
+              "httpContentType": "application/json"
+            },
+            "listField": "members",
+            "acctIdPath": "id",
+            "acctKeyField": "accountID",
+            "entKeyField": "entitlementID"
+          }
+        }
+      }
+    }
+  }
+}

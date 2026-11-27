@@ -1,0 +1,26 @@
+{
+  "authentications": {
+    "acctAuth": {
+      "authType": "BasicWithAccessToken",
+      "url": "",
+      "httpMethod": "POST",
+      "httpHeaders": {
+        "Accept": "application/json"
+      },
+      "httpContentType": "application/json",
+      "retryFailureStatusCode": [
+        401
+      ],
+      "authError": [
+        "InvalidAuthenticationToken",
+        "AuthenticationFailed"
+      ],
+      "timeOutError": "Read timed out",
+      "errorPath": "error.code",
+      "maxRefreshTryCount": 1,
+      "tokenResponsePath": "access_token",
+      "tokenType": "Bearer",
+      "accessToken": "Bearer <API_TOKEN>"
+    }
+  }
+}

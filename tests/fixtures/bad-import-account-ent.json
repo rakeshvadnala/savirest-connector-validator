@@ -1,0 +1,22 @@
+{
+  "accountParams": {
+    "connection": "accAuth",
+    "processingType": "SequentialIterative",
+    "statusAndThresholdConfig": {"statusColumn":"customproperty30","activeStatus":["ENABLE",1],"accountThresholdValue":1.5,"deleteLinks":"true"},
+    "call": {
+      "call1": {
+        "callOrder": 1, "stageNumber": 0,
+        "http": {"url":"https:/api.example.com/users ?x=1","httpMethod":"get","httpHeaders":{"Authorization":"Bearer eyJhbGciOiJIUzI1NiJ9.abc.def"},"httpContentType":"application/json"},
+        "listField": "users",
+        "keyField": "accountId",
+        "colsToPropMap": {},
+        "colsToPropsMap": {"accountID":"id~#~char","name":"login#char","customproperty1":"email~#~string","displayName":"name"},
+        "pagination": {"page":{"pageSize":"50","pageNumberParam":"page","totalCountPath":"meta.total"}}
+      }
+    }
+  },
+  "entitlementParams": {"connection":"acctAuth","processingType":"SequentialAndIterative","entTypes":{"Group":{"entTypeOrder":0,"call":{"call1":{"callOrder":0,"stageNumber":0,
+     "http":{"url":"https://api.example.com/groups","httpMethod":"GET","httpHeaders":{"Authorization":"${access_token}"},"httpContentType":"application/json"},
+     "listField":"groups","keyField":"entitlementID","colsToPropsMap":{"entitlementID":"id~#~char","entitlementvalue":"name~#~char"},
+     "pagination":{"nextUrl":{"nextUrlPath":"${response.next}"}}}}}}}
+}

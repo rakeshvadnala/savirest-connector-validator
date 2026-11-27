@@ -1,0 +1,6 @@
+{
+  “name”: "x",
+  "call": [ {"name":"call1","connection":"acctAuth","url":"https://a.b/c","httpMethod":"POST", // comment
+ "httpParams":"{}",}],
+  "name": "dup"
+}

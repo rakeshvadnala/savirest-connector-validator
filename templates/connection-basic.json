@@ -1,0 +1,27 @@
+{
+  "authentications": {
+    "acctAuth": {
+      "authType": "Basic",
+      "url": "",
+      "httpMethod": "POST",
+      "httpParams": {},
+      "httpHeaders": {},
+      "httpContentType": "application/json",
+      "properties": {
+        "username": "<USERNAME>",
+        "password": "<PASSWORD>"
+      },
+      "expiryError": "ExpiredAuthenticationToken",
+      "authError": [
+        "InvalidAuthenticationToken",
+        "AuthenticationFailed"
+      ],
+      "timeOutError": "Read timed out",
+      "errorPath": "error.code",
+      "maxRefreshTryCount": 5,
+      "tokenResponsePath": "access_token",
+      "tokenType": "Basic",
+      "accessToken": "Basic <BASE64_USERNAME_COLON_PASSWORD>"
+    }
+  }
+}

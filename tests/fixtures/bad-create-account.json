@@ -1,0 +1,11 @@
+{
+  "accountIdPath": "call3.message.id",
+  "responseColsToPropsMap": {"displayName":"call1.message.name~#~char"},
+  "call": [
+    {"name":"call1","connection":"acctAuth","url":"https://api.example.com/users/${response.call2.message.id}","httpMethod":"POST",
+     "httpParams":"{\"login\": \"${user.firstName}\", \"mail\": \"${user.email}\", \"dept\": ${user.departmentname}, \"x\": [1,2}",
+     "httpHeaders":{"Authorization":"${access_token}"},"httpContentType":"application/json",
+     "successResponses":{"statusCode":[200,2014]}},
+    {"name":"call2","connection":"acctAuth","url":"https://api.example.com/x/${account.accountId","httpMethod":"PUT","httpHeaders":{"Authorization":"${access_token}"}}
+  ]
+}

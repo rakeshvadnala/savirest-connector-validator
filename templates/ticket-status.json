@@ -1,0 +1,27 @@
+{
+  "call": [
+    {
+      "name": "call1",
+      "connection": "acctAuth",
+      "url": "https://<ITSM_HOST>/api/now/table/sc_req_item?number=${task.ticketId}",
+      "httpMethod": "GET",
+      "httpHeaders": {
+        "Authorization": "${access_token}",
+        "Content-Type": "application/json"
+      },
+      "httpContentType": "application/json",
+      "successResponses": {
+        "statusCode": [
+          200
+        ]
+      },
+      "ticketStatusPath": "result[0].state",
+      "ticketStatusValue": [
+        "Closed",
+        "closed",
+        "CLOSED",
+        "Closed Complete"
+      ]
+    }
+  ]
+}

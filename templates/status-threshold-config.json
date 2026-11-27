@@ -1,0 +1,21 @@
+{
+  "statusAndThresholdConfig": {
+    "statusColumn": "customproperty30",
+    "activeStatus": [
+      "true",
+      "ACTIVE"
+    ],
+    "accountThresholdValue": 50,
+    "inactivateAccountsNotInFile": true,
+    "correlateInactiveAccounts": true,
+    "deleteLinks": false,
+    "inactivateEntsNotInFeed": false,
+    "entThresholdValue": {
+      "entType": {
+        "Group": {
+          "ent": 100
+        }
+      }
+    }
+  }
+}

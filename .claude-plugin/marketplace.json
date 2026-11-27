@@ -1,0 +1,17 @@
+{
+  "name": "savirest",
+  "description": "Saviynt EIC REST connector JSON toolkit for Claude",
+  "owner": {
+    "name": "Rakesh Vadnala"
+  },
+  "plugins": [
+    {
+      "name": "savirest-connector-validator",
+      "source": "./",
+      "description": "Create, validate, parse and format Saviynt EIC REST connector JSON.",
+      "version": "0.1.0",
+      "category": "development",
+      "homepage": "https://github.com/rakeshvadnala/savirest-connector-validator"
+    }
+  ]
+}

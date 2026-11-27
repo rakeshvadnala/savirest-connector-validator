@@ -1,0 +1,23 @@
+{
+  "ticketIdPath": "call1.message.result.number",
+  "call": [
+    {
+      "name": "call1",
+      "connection": "acctAuth",
+      "url": "https://<ITSM_HOST>/api/now/table/sc_req_item",
+      "httpMethod": "POST",
+      "httpParams": "{\"short_description\":\"Access request for ${user.username}\",\"description\":\"${allEntitlementsValues}\",\"requested_for\":\"${user.email}\"}",
+      "httpHeaders": {
+        "Authorization": "${access_token}",
+        "Content-Type": "application/json"
+      },
+      "httpContentType": "application/json",
+      "successResponses": {
+        "statusCode": [
+          200,
+          201
+        ]
+      }
+    }
+  ]
+}

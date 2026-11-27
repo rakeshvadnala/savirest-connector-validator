@@ -1,0 +1,34 @@
+{
+  "authentications": {
+    "acctAuth": {
+      "authType": "oauth2",
+      "url": "https://<TOKEN_HOST>/oauth2/token",
+      "httpMethod": "POST",
+      "httpParams": {
+        "grant_type": "client_credentials",
+        "client_id": "<CLIENT_ID>",
+        "client_secret": "<CLIENT_SECRET>",
+        "scope": "<SCOPE>"
+      },
+      "httpHeaders": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "httpContentType": "application/x-www-form-urlencoded",
+      "expiryError": "ExpiredAuthenticationToken",
+      "authError": [
+        "InvalidAuthenticationToken",
+        "AuthenticationFailed",
+        "401"
+      ],
+      "retryFailureStatusCode": [
+        401
+      ],
+      "timeOutError": "Read timed out",
+      "errorPath": "error",
+      "maxRefreshTryCount": 5,
+      "tokenResponsePath": "access_token",
+      "tokenType": "Bearer",
+      "accessToken": "Bearer dummy"
+    }
+  }
+}

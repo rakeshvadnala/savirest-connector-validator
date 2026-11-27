@@ -1,0 +1,5 @@
+{"authentications":{"acctAuth":{"authType":"oauth2","url":"https://login.example.com/oauth2/token","httpMethod":"POST",
+"httpParams":{"grant_type":"client_credentials","client_id":"<CLIENT_ID>","client_secret":"<SECRET>"},
+"httpHeaders":{"Content-Type":"application/x-www-form-urlencoded"},"httpContentType":"application/x-www-form-urlencoded",
+"authError":"InvalidAuthenticationToken","tokenResponsePath":"access_token","tokenType":"bearer","accessToken":"x","maxRefreshTryCount":"5",
+"retryFailureStatusCode":[401,"403"], "expiryErorr":"Expired"}}}

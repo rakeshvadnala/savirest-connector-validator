@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.plugin
+# real configs often contain secrets
+*.local.json
+secrets/
