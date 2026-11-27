@@ -1,0 +1,23 @@
+{
+  "call": [
+    {
+      "name": "Group",
+      "connection": "acctAuth",
+      "url": "https://<API_HOST>/v1/groups/${entitlementValue.entitlementID}/members",
+      "httpMethod": "POST",
+      "httpParams": "{\"userId\":\"${account.accountID}\"}",
+      "httpHeaders": {
+        "Authorization": "${access_token}",
+        "Content-Type": "application/json"
+      },
+      "httpContentType": "application/json",
+      "successResponses": {
+        "statusCode": [
+          200,
+          201,
+          204
+        ]
+      }
+    }
+  ]
+}

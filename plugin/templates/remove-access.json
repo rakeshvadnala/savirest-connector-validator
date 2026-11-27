@@ -1,0 +1,21 @@
+{
+  "call": [
+    {
+      "name": "Group",
+      "connection": "acctAuth",
+      "url": "https://<API_HOST>/v1/groups/${entitlementValue.entitlementID}/members/${account.accountID}",
+      "httpMethod": "DELETE",
+      "httpHeaders": {
+        "Authorization": "${access_token}",
+        "Content-Type": "application/json"
+      },
+      "httpContentType": "application/json",
+      "successResponses": {
+        "statusCode": [
+          200,
+          204
+        ]
+      }
+    }
+  ]
+}

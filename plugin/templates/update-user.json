@@ -1,0 +1,26 @@
+{
+  "actions": {
+    "Update Email": {
+      "call": [
+        {
+          "name": "Update Email",
+          "connection": "acctAuth",
+          "url": "https://<API_HOST>/v1/users/${user.employeeid}",
+          "httpMethod": "PATCH",
+          "httpParams": "{\"email\":\"${user.email}\"}",
+          "httpHeaders": {
+            "Authorization": "${access_token}",
+            "Content-Type": "application/json"
+          },
+          "httpContentType": "application/json",
+          "successResponses": {
+            "statusCode": [
+              200,
+              204
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

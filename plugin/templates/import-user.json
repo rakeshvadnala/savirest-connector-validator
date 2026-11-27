@@ -1,0 +1,29 @@
+{
+  "connection": "acctAuth",
+  "successResponses": {
+    "statusCode": [
+      200
+    ]
+  },
+  "url": "https://<API_HOST>/v1/users",
+  "httpMethod": "GET",
+  "httpHeaders": {
+    "Authorization": "${access_token}",
+    "Accept": "application/json"
+  },
+  "httpContentType": "application/json",
+  "userResponsePath": "users",
+  "colsToPropsMap": {
+    "username": "id~#~char",
+    "systemUserName": "userName~#~char",
+    "firstname": "givenName~#~char",
+    "lastname": "familyName~#~char",
+    "displayname": "displayName~#~char",
+    "email": "email~#~char"
+  },
+  "pagination": {
+    "nextUrl": {
+      "nextUrlPath": "${response?.completeResponseMap?.next==null?null:response.completeResponseMap.next}"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "call": [
+    {
+      "name": "call1",
+      "connection": "acctAuth",
+      "url": "https://<API_HOST>/v1/users/${account.accountID}",
+      "httpMethod": "PATCH",
+      "httpParams": "{\"active\":true}",
+      "httpHeaders": {
+        "Authorization": "${access_token}",
+        "Content-Type": "application/json"
+      },
+      "httpContentType": "application/json",
+      "successResponses": {
+        "statusCode": [
+          200,
+          204
+        ]
+      }
+    }
+  ]
+}

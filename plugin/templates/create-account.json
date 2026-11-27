@@ -1,0 +1,28 @@
+{
+  "accountIdPath": "call1.message.id",
+  "dateFormat": "yyyy-MM-dd'T'HH:mm:ssXXX",
+  "responseColsToPropsMap": {
+    "displayName": "call1.message.displayName~#~char"
+  },
+  "call": [
+    {
+      "name": "call1",
+      "connection": "acctAuth",
+      "url": "https://<API_HOST>/v1/users",
+      "httpMethod": "POST",
+      "httpParams": "{\"userName\":\"${user.email}\",\"givenName\":\"${user.firstname}\",\"familyName\":\"${user.lastname}\",\"email\":\"${user.email}\",\"password\":\"${password}\",\"active\":true}",
+      "httpHeaders": {
+        "Authorization": "${access_token}",
+        "Content-Type": "application/json"
+      },
+      "httpContentType": "application/json",
+      "successResponses": {
+        "statusCode": [
+          200,
+          201
+        ]
+      },
+      "showResponse": false
+    }
+  ]
+}

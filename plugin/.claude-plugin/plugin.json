@@ -1,0 +1,20 @@
+{
+  "name": "savirest-connector-validator",
+  "version": "0.2.0",
+  "description": "Create, validate, parse and format Saviynt EIC REST connector JSON (ConnectionJSON, ImportAccountEntJSON, ImportUserJSON, provisioning, ticket and STATUS_THRESHOLD_CONFIG) following the REST Developers Handbook.",
+  "author": {
+    "name": "Rakesh Vadnala"
+  },
+  "homepage": "https://github.com/rakeshvadnala/savirest-connector-validator",
+  "repository": "https://github.com/rakeshvadnala/savirest-connector-validator",
+  "keywords": [
+    "saviynt",
+    "eic",
+    "iga",
+    "rest-connector",
+    "json",
+    "validator",
+    "iam"
+  ],
+  "license": "MIT"
+}
