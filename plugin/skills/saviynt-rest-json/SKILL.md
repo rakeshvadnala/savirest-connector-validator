@@ -35,9 +35,13 @@ Starter files are in `../../templates/` (relative to this skill's base directory
    - `references/ticket-and-threshold.md` - CreateTicket/TicketStatus and STATUS_THRESHOLD_CONFIG
    - `references/mapping-and-datatypes.md` - `colsToPropsMap` syntax and data types
    - `references/common-pitfalls.md`
+In templates and references, `YOUR_ACCESS_TOKEN` and `YOUR_PASSWORD` are stand-ins. In the files you deliver,
+replace each with Saviynt's own server-side variable for the connection token or the account password, as named in the
+REST Developers Handbook. Never put a real token or password there.
+
 3. **Start from a template** (read `../../templates/<name>.json`) and fill it in. Rules that matter most:
    - Every call's `connection` must be an auth name defined in ConnectionJSON.
-   - Headers use `"Authorization": "${access_token}"` - never paste a real token into import/provisioning JSON.
+   - Headers use `"Authorization": "YOUR_ACCESS_TOKEN"` - never paste a real token into import/provisioning JSON.
    - Mappings are `"<IGA column>": "<source path>~#~<dataType>"`; `keyField` must be one of the mapped columns.
    - Accounts map `accountID` + `name`; entitlements map `entitlementID` + `entitlement_value`; users map `username`.
    - `processingType` is `SequentialAndIterative` for account/entitlement blocks.

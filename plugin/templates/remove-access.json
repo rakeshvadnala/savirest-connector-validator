@@ -6,7 +6,7 @@
       "url": "https://<API_HOST>/v1/groups/${entitlementValue.entitlementID}/members/${account.accountID}",
       "httpMethod": "DELETE",
       "httpHeaders": {
-        "Authorization": "${access_token}",
+        "Authorization": "YOUR_ACCESS_TOKEN",
         "Content-Type": "application/json"
       },
       "httpContentType": "application/json",

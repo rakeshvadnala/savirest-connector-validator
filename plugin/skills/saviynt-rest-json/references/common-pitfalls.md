@@ -10,7 +10,7 @@
 | Pagination never stops | nextUrlPath doesn't return `null`; body not read via `completeResponseMap` | `${response?.completeResponseMap?.next==null?null:response.completeResponseMap.next}` |
 | Mass inactivation after a bad import | no / high `accountThresholdValue` | set a low threshold (≈ daily terminations) |
 | Threshold flags ignored | `"deleteLinks": "true"` (string) | JSON boolean `true` |
-| Token never refreshed | `Authorization` hard-coded instead of `${access_token}`; wrong `tokenResponsePath` | use `${access_token}`; check the token response |
+| Token never refreshed | `Authorization` hard-coded instead of `YOUR_ACCESS_TOKEN`; wrong `tokenResponsePath` | use `YOUR_ACCESS_TOKEN`; check the token response |
 | Header token ignored | `tokenResponsePath` without `#HEADERS#` prefix | `#HEADERS#Set-Cookie` + `authHeaderName` |
 | Wrong value bound | binding attribute case (`user.firstName`) | `user.firstname` (see provisioning-jsons.md) |
 | `response.callX` empty | references a call that runs later or a misspelled call name | only earlier calls; same-name calls become name1, name2 |

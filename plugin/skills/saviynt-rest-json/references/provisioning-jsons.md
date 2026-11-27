@@ -15,7 +15,7 @@ RemoveAccessJSON, ChangePassJSON share one shape; UpdateUserJSON wraps the same 
       "url": "https://<host>/users/${account.accountID}",
       "httpMethod": "POST",
       "httpParams": "{\"login\":\"${user.email}\",\"name\":\"${user.firstname}\"}",
-      "httpHeaders": { "Authorization": "${access_token}", "Accept": "application/json" },
+      "httpHeaders": { "Authorization": "YOUR_ACCESS_TOKEN", "Accept": "application/json" },
       "httpContentType": "application/json",
       "successResponses": { "statusCode": [200, 201] },
       "unsuccessResponses": { "statusCode": [400, 409, 500] },
@@ -34,7 +34,7 @@ RemoveAccessJSON, ChangePassJSON share one shape; UpdateUserJSON wraps the same 
 | EnableAccountJSON / DisableAccountJSON | identify the account via `${account.accountID}` / `${account.name}` |
 | RemoveAccountJSON | typically DELETE `${account.accountID}` |
 | AddAccessJSON / RemoveAccessJSON | each call's `name` = the entitlement type it handles (e.g. `"Group"`, `"Role"`); bind `${entitlementValue.entitlementID}` |
-| ChangePassJSON | send `${password}` |
+| ChangePassJSON | send `YOUR_PASSWORD` |
 | UpdateUserJSON | `{ "actions": { "<Action Name>": { "call": [ ... ] } } }`; the handbook asks the call name to equal the action name |
 
 ## httpParams
@@ -61,8 +61,8 @@ Groovy/JS style: ternaries (`${user.firstname==null?'':user.firstname}`), string
 (`.toString().replace('[','')`), loops (`${for (Map map : response.Group1.message.result){ if (...) {return map.sys_id;} }}`),
 and expressions for `url`, `httpMethod` and `httpParams`.
 
-Escape special characters in values, e.g. password:
-`${password.replace('\\','\\\\').replace('"','\\"').replace('$','\\$')}` (as it appears after JSON decoding).
+Escape special characters in values (passwords too), e.g.:
+`${user.lastname.replace('\\','\\\\').replace('"','\\"').replace('$','\\$')}` (as it appears after JSON decoding).
 
 ## callCondition / callListPath (CreateAccountJSON)
 
@@ -85,5 +85,5 @@ Escape special characters in values, e.g. password:
 - `endpoints` – endpointname, displayName, customproperty1–45, …
 - `entitlementValue` – entitlement_value, entitlementID, displayname, description, status, customproperty1–40, …
 - `account_entitlements` – startdate, enddate, access, …
-- `${password}` – generated random password (email templates use `${randompassword}`)
-- `${access_token}` – token from ConnectionJSON
+- `YOUR_PASSWORD` – generated random password (email templates use `YOUR_RANDOM_PASSWORD`)
+- `YOUR_ACCESS_TOKEN` – token from ConnectionJSON

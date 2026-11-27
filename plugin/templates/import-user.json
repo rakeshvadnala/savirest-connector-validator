@@ -8,7 +8,7 @@
   "url": "https://<API_HOST>/v1/users",
   "httpMethod": "GET",
   "httpHeaders": {
-    "Authorization": "${access_token}",
+    "Authorization": "YOUR_ACCESS_TOKEN",
     "Accept": "application/json"
   },
   "httpContentType": "application/json",

@@ -5,9 +5,9 @@
       "connection": "acctAuth",
       "url": "https://<API_HOST>/v1/users/${account.accountID}/password",
       "httpMethod": "PUT",
-      "httpParams": "{\"password\":\"${password}\"}",
+      "httpParams": "{\"password\":\"YOUR_PASSWORD\"}",
       "httpHeaders": {
-        "Authorization": "${access_token}",
+        "Authorization": "YOUR_ACCESS_TOKEN",
         "Content-Type": "application/json"
       },
       "httpContentType": "application/json",

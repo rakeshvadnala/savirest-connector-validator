@@ -10,9 +10,9 @@
       "connection": "acctAuth",
       "url": "https://<API_HOST>/v1/users",
       "httpMethod": "POST",
-      "httpParams": "{\"userName\":\"${user.email}\",\"givenName\":\"${user.firstname}\",\"familyName\":\"${user.lastname}\",\"email\":\"${user.email}\",\"password\":\"${password}\",\"active\":true}",
+      "httpParams": "{\"userName\":\"${user.email}\",\"givenName\":\"${user.firstname}\",\"familyName\":\"${user.lastname}\",\"email\":\"${user.email}\",\"password\":\"YOUR_PASSWORD\",\"active\":true}",
       "httpHeaders": {
-        "Authorization": "${access_token}",
+        "Authorization": "YOUR_ACCESS_TOKEN",
         "Content-Type": "application/json"
       },
       "httpContentType": "application/json",

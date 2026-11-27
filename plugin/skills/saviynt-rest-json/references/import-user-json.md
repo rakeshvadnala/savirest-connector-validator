@@ -9,7 +9,7 @@ Maps target users into the IGA users table. `username` must be mapped and unique
   "successResponses": { "statusCode": [200] },
   "url": "https://<host>/api/v2/users.json",
   "httpMethod": "GET",
-  "httpHeaders": { "Authorization": "${access_token}" },
+  "httpHeaders": { "Authorization": "YOUR_ACCESS_TOKEN" },
   "userResponsePath": "users",
   "colsToPropsMap": { "username": "id~#~char", "systemUserName": "id~#~char", "displayname": "name~#~char",
                       "email": "email~#~char" },

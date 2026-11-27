@@ -22,7 +22,7 @@ description: Validates Saviynt EIC REST connector JSON (ConnectionJSON, ImportAc
      `STORE#ACC#ENT#MAPPINGINFO` requirements; pagination stops; `statusColumn` is mapped; no obsolete flags.
    - Provisioning and ticket JSONs: required call fields, `accountIdPath`, `ticketIdPath`, `ticketStatusPath`;
      `httpParams` decodes to valid JSON; balanced `${...}`; binding names (case-sensitive); `response.<call>` points
-     only to earlier calls; `${password}` in ChangePass; Add/RemoveAccess call name = entitlement type.
+     only to earlier calls; `YOUR_PASSWORD` in ChangePass; Add/RemoveAccess call name = entitlement type.
    - Everywhere: misspelled attribute names (Saviynt silently ignores them), `connection` names defined in
      ConnectionJSON, hard-coded tokens, URL typos, status-code typos, unreplaced `<PLACEHOLDER>`s.
 5. **Check against the user's samples**: `listField` and source paths exist in the response, `activeStatus` values are
@@ -35,6 +35,9 @@ description: Validates Saviynt EIC REST connector JSON (ConnectionJSON, ImportAc
    - INFO - placeholders, undocumented-but-possibly-valid attributes, hygiene notes.
 
 ## Notes
+
+- `YOUR_ACCESS_TOKEN` / `YOUR_PASSWORD` left in a user's file is an unfilled placeholder: it needs Saviynt's own
+  server-side variable, which is correct usage and not a hard-coded secret.
 
 - A snippet such as `"pagination": {...}` or a single call object is fine; wrap it in `{ }`.
 - This is a review against documented rules, not a program run, and it cannot call the target API. Say so if the user asks whether the

@@ -28,7 +28,7 @@ graph.microsoft.com).
 - `tokenType` – `Bearer`, `Basic`, or `""` (empty is needed for some cookie/header-token targets).
 - `accessToken` – current token; any dummy at first, overwritten on refresh.
 - `authHeaderName` – when the target expects the token in a header other than `Authorization` (e.g. `Cookie`).
-- Other JSONs reference the token as `"Authorization": "${access_token}"`.
+- Other JSONs reference the token as `"Authorization": "YOUR_ACCESS_TOKEN"`.
 
 ## Error / retry attributes
 

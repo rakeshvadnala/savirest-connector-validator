@@ -32,7 +32,7 @@ Empty blocks (`"accountParams": {}`) are allowed.
 ```json
 "call1": {
   "callOrder": 0, "stageNumber": 0,
-  "http": { "url": "...", "httpMethod": "GET", "httpHeaders": {"Authorization": "${access_token}"},
+  "http": { "url": "...", "httpMethod": "GET", "httpHeaders": {"Authorization": "YOUR_ACCESS_TOKEN"},
             "httpContentType": "application/json", "httpParams": "{}" },
   "listField": "users",
   "keyField": "accountID",

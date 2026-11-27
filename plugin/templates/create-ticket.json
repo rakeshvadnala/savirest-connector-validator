@@ -8,7 +8,7 @@
       "httpMethod": "POST",
       "httpParams": "{\"short_description\":\"Access request for ${user.username}\",\"description\":\"${allEntitlementsValues}\",\"requested_for\":\"${user.email}\"}",
       "httpHeaders": {
-        "Authorization": "${access_token}",
+        "Authorization": "YOUR_ACCESS_TOKEN",
         "Content-Type": "application/json"
       },
       "httpContentType": "application/json",
